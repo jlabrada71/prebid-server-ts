@@ -104,19 +104,62 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| TOOL-01 through TOOL-04 | Phase 1 | Pending |
-| FOUND-01 through FOUND-06 | Phase 2 | Pending |
-| SUPP-01 through SUPP-09 | Phase 3 | Pending |
-| EXCH-01 through EXCH-08 | Phase 4 | Pending |
-| ENDP-01 through ENDP-16 | Phase 5 | Pending |
-| ADPT-01 through ADPT-02 | Phase 5 | Pending |
-| TEST-01 through TEST-03 | All phases | Pending |
+| TOOL-01 | Phase 1 — Toolchain Bootstrap | Pending |
+| TOOL-02 | Phase 1 — Toolchain Bootstrap | Pending |
+| TOOL-03 | Phase 1 — Toolchain Bootstrap | Pending |
+| TOOL-04 | Phase 1 — Toolchain Bootstrap | Pending |
+| FOUND-01 | Phase 2 — Foundation | Pending |
+| FOUND-02 | Phase 2 — Foundation | Pending |
+| FOUND-03 | Phase 2 — Foundation | Pending |
+| FOUND-04 | Phase 2 — Foundation | Pending |
+| FOUND-05 | Phase 2 — Foundation | Pending |
+| FOUND-06 | Phase 2 — Foundation | Pending |
+| SUPP-01 | Phase 3 — Supporting Modules | Pending |
+| SUPP-02 | Phase 3 — Supporting Modules | Pending |
+| SUPP-03 | Phase 3 — Supporting Modules | Pending |
+| SUPP-04 | Phase 3 — Supporting Modules | Pending |
+| SUPP-05 | Phase 3 — Supporting Modules | Pending |
+| SUPP-06 | Phase 3 — Supporting Modules | Pending |
+| SUPP-07 | Phase 3 — Supporting Modules | Pending |
+| SUPP-08 | Phase 3 — Supporting Modules | Pending |
+| SUPP-09 | Phase 3 — Supporting Modules | Pending |
+| EXCH-01 | Phase 4 — Exchange Engine | Pending |
+| EXCH-02 | Phase 4 — Exchange Engine | Pending |
+| EXCH-03 | Phase 4 — Exchange Engine | Pending |
+| EXCH-04 | Phase 4 — Exchange Engine | Pending |
+| EXCH-05 | Phase 4 — Exchange Engine | Pending |
+| EXCH-06 | Phase 4 — Exchange Engine | Pending |
+| EXCH-07 | Phase 4 — Exchange Engine | Pending |
+| EXCH-08 | Phase 4 — Exchange Engine | Pending |
+| TEST-02 | Phase 4 — Exchange Engine | Pending |
+| ENDP-01 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-02 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-03 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-04 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-05 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-06 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-07 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-08 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-09 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-10 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-11 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-12 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-13 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-14 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-15 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-16 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ADPT-01 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ADPT-02 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| TEST-01 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| TEST-03 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
 
 **Coverage:**
 - v1 requirements: 40 total
 - Mapped to phases: 40
 - Unmapped: 0 ✓
 
+**Note on TEST-02 placement:** Go fixture tests are placed in Phase 4 (Exchange Engine) because the exchange pipeline is the primary fixture test target. TEST-01 (unit tests per module) and TEST-03 (integration tests) are placed in Phase 5 as they require the full server to be assembled — but unit test files for each module are written alongside each module throughout phases 1-5.
+
 ---
 *Requirements defined: 2026-06-10*
-*Last updated: 2026-06-10 after initial definition*
+*Last updated: 2026-06-10 after roadmap creation*
