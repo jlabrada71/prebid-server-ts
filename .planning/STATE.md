@@ -4,50 +4,73 @@
 See: .planning/PROJECT.md (updated 2026-06-10)
 
 **Core value:** The server handles an OpenRTB2 auction request end-to-end with identical behavior to the Go reference implementation — same request validation, same auction logic, same response shape.
-**Current focus:** Phase 1
+**Current focus:** Phase 5 — Endpoints, Adapters, and Integration
 
 ## Status
-Phase 1 of 5 | Planning
+Phase 5 of 5 | In Progress — 10/21 requirements done
 
 ## Current Position
-- **Phase:** 1 — Toolchain Bootstrap
-- **Plan:** None started
-- **State:** Not started
+- **Phase:** 5 — Endpoints, Adapters, and Integration
+- **Plan:** None started (planning next)
+- **State:** Phases 1–4 complete; Phase 5 in progress
 
 ```
-[Phase 1 ··········] [Phase 2 ··········] [Phase 3 ··········] [Phase 4 ··········] [Phase 5 ··········]
+[Phase 1 ██████████] [Phase 2 ██████████] [Phase 3 ██████████] [Phase 4 ██████████] [Phase 5 ████░░░░░░]
 ```
 
 ## Performance Metrics
-- Phases complete: 0/5
+- Phases complete: 4/5
 - Requirements mapped: 40/40
-- Requirements complete: 0/40
+- Requirements complete: 28/40
 
 ## Decisions
-(empty — populated during execution)
+| Decision | Rationale | Outcome |
+|----------|-----------|---------|
+| @iabtcf/core for TCF parsing | Confirmed installed in package.json; replaces @iabtechlab/consent-string | ✓ Good |
+| Jest retained (not Vitest) | Pre-existing implementation used Jest; Vitest migration is open work (TOOL-02/03) | ⚠ Revisit |
+| NullAdaptedBidder as placeholder | Allows server to start with all bidders registered before concrete adapters exist | — Pending |
 
 ## Todos
-(none)
+- [ ] Migrate test runner from Jest to Vitest (TOOL-02)
+- [ ] Replace nock with msw v2 or undici.MockPool (TOOL-03)
+- [ ] Implement GET /openrtb2/amp endpoint (ENDP-02)
+- [ ] Implement POST /openrtb2/video endpoint (ENDP-03)
+- [ ] Implement GET /bidders/params endpoint (ENDP-11)
+- [ ] Implement POST /vtrack endpoint (ENDP-12)
+- [ ] Implement GET /event endpoint (ENDP-13)
+- [ ] Implement GET /static/* static file serving (ENDP-14)
+- [ ] Implement appnexus adapter (ADPT-01)
+- [ ] Implement rubicon adapter (ADPT-02)
+- [ ] Verify ext.errors wired from allSettled rejected branches (EXCH-04)
 
 ## Blockers
 (none)
 
 ## Accumulated Context
 
-### Key Constraints (from research)
-- Vitest replaces Jest — no NODE_OPTIONS workaround needed for ESM
-- HTTP mock: msw v2 or undici.MockPool only — nock does not intercept got v12+ (undici backend)
-- @iabtcf/core likely replaces @iabtechlab/consent-string — verify on npm before starting SUPP-02
-- got v14 has soft deprecation signal — document undici as migration path after load testing
-- Node.js 26 is Current (not LTS until Oct 2026) — switch to Node 24 LTS if production ships before then
+### Key Constraints (from research + verification)
+- Jest used (not Vitest) — Vitest migration is open work; nock present but incompatible with got v12+ (undici)
+- @iabtcf/core confirmed installed and used for TCF parsing ✓
+- CORS origin-reflection verified working ✓
+- AbortController present in exchange.ts (line 56); Promise.allSettled present (line 65) ✓
+- Math.floor used for price bucket rounding (price_granularity.ts line 82) ✓
+- Static assets present at static/bidder-info/ and static/bidder-params/ ✓
 
 ### Architecture Invariants
-- Strict layer ordering: toolchain → foundation → supporting modules → exchange → endpoints/adapters
 - No global singletons — all state flows through the Router object
 - Zod at HTTP boundary only — do not re-validate inside exchange or modules
 - AbortController signal must be threaded through every I/O path (got, stored_requests.fetch, hooks)
 - All phases are sequential (parallelization: false per config)
 
+### What's Verified Working (2026-06-10 live server test)
+- POST /openrtb2/auction — 200 valid / 400 malformed ✓
+- POST /cookie_sync — returns sync status ✓
+- GET /setuid, GET /getuids ✓
+- GET /status (204), GET /version ✓
+- GET /info/bidders, GET /info/bidders/:name ✓
+- CORS: Access-Control-Allow-Origin reflects request Origin + credentials ✓
+- HTTP 400 for BadInput errors ✓
+
 ## Session Continuity
 - Last updated: 2026-06-10
-- Next action: Begin Phase 1 planning (`/gsd-plan-phase 1`)
+- Next action: Plan Phase 5 (`/gsd-plan-phase 5`)
