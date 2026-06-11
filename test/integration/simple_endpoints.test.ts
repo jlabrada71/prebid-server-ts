@@ -126,6 +126,33 @@ describe('GET /event', () => {
   });
 });
 
+describe('GET /setuid', () => {
+  it('returns 400 when bidder param is missing', async () => {
+    const res = await app.inject({ method: 'GET', url: '/setuid' });
+    expect(res.statusCode).toBe(400);
+  });
+
+  it('returns 400 for unknown bidder (no syncer configured in test)', async () => {
+    const res = await app.inject({ method: 'GET', url: '/setuid?bidder=appnexus&uid=abc123' });
+    expect(res.statusCode).toBe(400);
+    expect(res.body).toContain('appnexus');
+  });
+});
+
+describe('POST /cookie_sync', () => {
+  it('returns 200 JSON for a valid sync request', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/cookie_sync',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ bidders: ['appnexus'], gdpr: 0 }),
+    });
+    expect(res.statusCode).toBe(200);
+    const body = JSON.parse(res.body) as { status: string };
+    expect(body.status).toBeDefined();
+  });
+});
+
 describe('POST /vtrack', () => {
   it('returns 400 when account id is missing', async () => {
     const res = await app.inject({
