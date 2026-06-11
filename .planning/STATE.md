@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-06-11T21:44:31.363Z"
+last_updated: "2026-06-11T21:49:21.943Z"
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 5
-  completed_plans: 2
-  percent: 40
+  completed_plans: 3
+  percent: 60
 ---
 
 # Project State
@@ -55,6 +55,11 @@ Plan: 1 of 5
 
 - [Phase 05-02]: vtrack returns stub responses:[] — no live prebid-cache integration in Phase 5; to be wired in future plan
 - [Phase 05-02]: bidder-params schemaDir resolved internally in createRouter via __rootDir — no new RouterDeps field needed
+
+| Phase 05-endpoints-adapters-and-integration P03 | 167 | 2 tasks | 6 files |
+
+- [Phase 05-03]: RouterDeps.storedRequests is optional — backward-compatible with existing tests; defaults to empty InMemoryFetcher
+- [Phase 05-03]: Fetcher.fetchRequests actual signature is (ids, impIds) returning FetchRequestsResult with requestData Record<string,string> — adapted amp.ts accordingly
 
 ## Todos
 

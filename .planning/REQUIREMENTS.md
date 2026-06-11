@@ -47,8 +47,8 @@
 ### Endpoints
 
 - [x] **ENDP-01**: POST /openrtb2/auction — stored request merge order: parse → merge stored → merge defaults → validate → auction
-- [ ] **ENDP-02**: GET /openrtb2/amp — query-param driven, AMP-specific defaults, stored request merge
-- [ ] **ENDP-03**: POST /openrtb2/video — pod-based video auction
+- [x] **ENDP-02**: GET /openrtb2/amp — query-param driven, AMP-specific defaults, stored request merge
+- [x] **ENDP-03**: POST /openrtb2/video — pod-based video auction
 - [x] **ENDP-04**: POST /cookie_sync — syncer lookup with GDPR consent check
 - [x] **ENDP-05**: GET /setuid — cookie write with analytics event
 - [x] **ENDP-06**: GET /getuids — cookie read, returns all uids
@@ -133,8 +133,8 @@
 | EXCH-08 | Phase 4 — Exchange Engine | Complete |
 | TEST-02 | Phase 4 — Exchange Engine | Pending |
 | ENDP-01 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
-| ENDP-02 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
-| ENDP-03 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-02 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
+| ENDP-03 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
 | ENDP-04 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
 | ENDP-05 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
 | ENDP-06 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
