@@ -30,10 +30,9 @@ A TypeScript port of `prebid-server-go` — a production-grade OpenRTB2 auction 
 | got | 14.6.6 | Outbound HTTP (bidder calls) | MEDIUM — see note below |
 | prom-client | 15.1.3 | Prometheus metrics | HIGH — installed |
 | tsx | 4.22.4 | Dev runtime (no compile step) | HIGH — installed |
-| Jest | 29.7.0 | Test runner | HIGH — installed; v29 is current stable |
-| ts-jest | 29.4.11 | TypeScript Jest transformer | HIGH — installed; supports Jest 29+30, TS 4.3–6.x |
-| supertest | 7.2.2 | HTTP integration test client | HIGH — installed |
-| nock | 13.5.6 | HTTP mock for unit tests | MEDIUM — see note below |
+| Vitest | 4.1.8 | Test runner | HIGH — replaces Jest; native ESM + Node 26 TS strip |
+| msw | 2.14.6 | HTTP mock for unit tests | HIGH — replaces nock; intercepts undici/got v14 |
+| @fastify/static | 9.1.3 | Static file serving | HIGH — installed; Fastify 5 compatible |
 | @iabtechlab/consent-string | NOT INSTALLED | TCF consent parsing | LOW — not present in node_modules; needs verification |
 ## Stack Decisions to Revisit
 ### 1. Node.js 26 is "Current", not LTS yet
@@ -58,7 +57,6 @@ A TypeScript port of `prebid-server-go` — a production-grade OpenRTB2 auction 
 | `babel-jest` alone | Strips types; type errors in source won't fail tests |
 | `express` | Much slower than Fastify; no TypeScript-first design; wrong for a performance-sensitive auction server |
 | `ajv` directly | The spec correctly uses Zod for validation to preserve Go's granular error reporting; AJV would lose that |
-| `vitest` | Not a problem technically, but the project has invested in Jest + ts-jest + nock + supertest; switching has no benefit |
 | `uuid` (npm package) | Node 26 has `crypto.randomUUID()` built in. The spec correctly notes this. Avoid adding the `uuid` npm package unless crypto.randomUUID is somehow insufficient. |
 | `node-fetch` v2 | CJS, abandoned in favor of native fetch |
 ## Confidence Notes
