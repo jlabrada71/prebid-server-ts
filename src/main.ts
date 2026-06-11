@@ -1,20 +1,38 @@
 import { join } from 'node:path';
 import { loadConfig, loadBidderInfos } from './config/index.js';
 import { createExchange } from './exchange/exchange.js';
-import { NullAdaptedBidder } from './exchange/bidder.js';
+import { NullAdaptedBidder, HttpAdaptedBidder } from './exchange/bidder.js';
 import { NoopMetricsEngine } from './metrics/index.js';
 import { NoopRunner } from './analytics/index.js';
 import { RateConverter } from './currency/index.js';
 import { InMemoryFetcher } from './stored_requests/index.js';
 import { createRouter } from './router/index.js';
 import { listen } from './server/index.js';
+import { AppnexusBidder } from './adapters/appnexus/index.js';
+import { RubiconBidder } from './adapters/rubicon/index.js';
 import type { AdaptedBidder } from './exchange/bidder.js';
 import type { BidderInfos } from './config/bidder_info.js';
 
 function buildAdapterMap(bidderInfos: BidderInfos): Map<string, AdaptedBidder> {
   const map = new Map<string, AdaptedBidder>();
   for (const [name, info] of Object.entries(bidderInfos)) {
-    if (!info.disabled) map.set(name, new NullAdaptedBidder());
+    if (info.disabled) continue;
+    if (name === 'appnexus') {
+      const endpoint = info.endpoint !== '' ? info.endpoint : 'http://ib.adnxs.com/openrtb2';
+      map.set(name, new HttpAdaptedBidder(new AppnexusBidder(), endpoint));
+    } else if (name === 'rubicon') {
+      const endpoint =
+        info.endpoint !== ''
+          ? info.endpoint
+          : 'https://exapi-us-east.rubiconproject.com/a/api/exchange.json';
+      const xapiUser =
+        (info as Record<string, unknown>)['xapiUsername'] as string | undefined ?? '';
+      const xapiPass =
+        (info as Record<string, unknown>)['xapiPassword'] as string | undefined ?? '';
+      map.set(name, new HttpAdaptedBidder(new RubiconBidder(endpoint, xapiUser, xapiPass), endpoint));
+    } else {
+      map.set(name, new NullAdaptedBidder());
+    }
   }
   return map;
 }
