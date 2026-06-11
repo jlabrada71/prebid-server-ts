@@ -1,15 +1,35 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+status: unknown
+last_updated: "2026-06-11T21:21:13.660Z"
+progress:
+  total_phases: 5
+  completed_phases: 0
+  total_plans: 5
+  completed_plans: 0
+  percent: 0
+---
+
 # Project State
 
 ## Project Reference
+
 See: .planning/PROJECT.md (updated 2026-06-10)
 
 **Core value:** The server handles an OpenRTB2 auction request end-to-end with identical behavior to the Go reference implementation — same request validation, same auction logic, same response shape.
 **Current focus:** Phase 5 — Endpoints, Adapters, and Integration
 
 ## Status
+
 Phase 5 of 5 | In Progress — 10/21 requirements done
 
 ## Current Position
+
+Phase: 5 (Endpoints, Adapters, and Integration) — EXECUTING
+Plan: 1 of 5
+
 - **Phase:** 5 — Endpoints, Adapters, and Integration
 - **Plan:** None started (planning next)
 - **State:** Phases 1–4 complete; Phase 5 in progress
@@ -19,11 +39,13 @@ Phase 5 of 5 | In Progress — 10/21 requirements done
 ```
 
 ## Performance Metrics
+
 - Phases complete: 4/5
 - Requirements mapped: 40/40
 - Requirements complete: 28/40
 
 ## Decisions
+
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | @iabtcf/core for TCF parsing | Confirmed installed in package.json; replaces @iabtechlab/consent-string | ✓ Good |
@@ -31,6 +53,7 @@ Phase 5 of 5 | In Progress — 10/21 requirements done
 | NullAdaptedBidder as placeholder | Allows server to start with all bidders registered before concrete adapters exist | — Pending |
 
 ## Todos
+
 - [ ] Migrate test runner from Jest to Vitest (TOOL-02)
 - [ ] Replace nock with msw v2 or undici.MockPool (TOOL-03)
 - [ ] Implement GET /openrtb2/amp endpoint (ENDP-02)
@@ -44,11 +67,13 @@ Phase 5 of 5 | In Progress — 10/21 requirements done
 - [ ] Verify ext.errors wired from allSettled rejected branches (EXCH-04)
 
 ## Blockers
+
 (none)
 
 ## Accumulated Context
 
 ### Key Constraints (from research + verification)
+
 - Jest used (not Vitest) — Vitest migration is open work; nock present but incompatible with got v12+ (undici)
 - @iabtcf/core confirmed installed and used for TCF parsing ✓
 - CORS origin-reflection verified working ✓
@@ -57,12 +82,14 @@ Phase 5 of 5 | In Progress — 10/21 requirements done
 - Static assets present at static/bidder-info/ and static/bidder-params/ ✓
 
 ### Architecture Invariants
+
 - No global singletons — all state flows through the Router object
 - Zod at HTTP boundary only — do not re-validate inside exchange or modules
 - AbortController signal must be threaded through every I/O path (got, stored_requests.fetch, hooks)
 - All phases are sequential (parallelization: false per config)
 
 ### What's Verified Working (2026-06-10 live server test)
+
 - POST /openrtb2/auction — 200 valid / 400 malformed ✓
 - POST /cookie_sync — returns sync status ✓
 - GET /setuid, GET /getuids ✓
@@ -72,5 +99,6 @@ Phase 5 of 5 | In Progress — 10/21 requirements done
 - HTTP 400 for BadInput errors ✓
 
 ## Session Continuity
+
 - Last updated: 2026-06-10
 - Next action: Plan Phase 5 (`/gsd-plan-phase 5`)
