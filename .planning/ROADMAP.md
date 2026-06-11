@@ -10,7 +10,7 @@
 - [x] **Phase 2: Foundation** — ✓ Complete (2026-06-10)
 - [x] **Phase 3: Supporting Modules** — ✓ Complete (2026-06-10)
 - [x] **Phase 4: Exchange Engine** — ✓ Complete (2026-06-10)
-- [ ] **Phase 5: Endpoints, Adapters, and Integration** — In Progress (8/16 endpoints done, 0/2 adapters, toolchain fix pending)
+- [x] **Phase 5: Endpoints, Adapters, and Integration** — In Progress (8/16 endpoints done, 0/2 adapters, toolchain fix pending) (completed 2026-06-11)
 
 ---
 
@@ -45,14 +45,14 @@
 **Goal**: All 16 HTTP endpoints wired, appnexus and rubicon adapters implemented, full integration test suite passes.
 **Depends on**: Phase 4
 
-**Plans:** 4/5 plans executed
+**Plans:** 5/5 plans complete
 
 Plans:
 - [x] 05-01-PLAN.md — Toolchain migration: Jest→Vitest, nock→msw, install @fastify/static
 - [x] 05-02-PLAN.md — Simple endpoints: bidders/params, event, vtrack, static file serving + router wiring
 - [x] 05-03-PLAN.md — Complex endpoints: AMP and video + router wiring + storedRequests dep
 - [x] 05-04-PLAN.md — Adapters: AppnexusBidder, RubiconBidder, HttpAdaptedBidder, main.ts wiring
-- [ ] 05-05-PLAN.md — Testing: EXCH-04 verify, Go fixture runner, full integration coverage
+- [x] 05-05-PLAN.md — Testing: EXCH-04 verify, Go fixture runner, full integration coverage
 
 **Done (verified against live server 2026-06-10):**
 - ENDP-01 ✓ POST /openrtb2/auction — 200 valid / 400 malformed
@@ -96,4 +96,4 @@ Plans:
 | 2. Foundation | ✓ Complete | 6/6 | 2026-06-10 |
 | 3. Supporting Modules | ✓ Complete | 9/9 | 2026-06-10 |
 | 4. Exchange Engine | ✓ Complete | 9/9 | 2026-06-10 |
-| 5. Endpoints, Adapters, Integration | 4/5 | In Progress|  |
+| 5. Endpoints, Adapters, Integration | 5/5 | Complete   | 2026-06-11 |

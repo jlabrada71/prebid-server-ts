@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-06-11T21:55:13.091Z"
+last_updated: "2026-06-11T22:00:51.759Z"
 progress:
   total_phases: 5
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 5
-  completed_plans: 4
-  percent: 80
+  completed_plans: 5
+  percent: 100
 ---
 
 # Project State
@@ -65,6 +65,11 @@ Plan: 1 of 5
 
 - [Phase 05-04]: HttpAdaptedBidder converts TypedBid to PbsOrtbBid with zero-value defaults — exchange only reads bid.bid and bid.bidType in current targeting path
 - [Phase 05-04]: BidderInfo.endpoint empty string (Zod default) requires !== '' check rather than nullish coalescing for adapter endpoint fallback
+
+| Phase 05-endpoints-adapters-and-integration P05 | 6m | 2 tasks | 4 files |
+
+- [Phase 05-05]: EXCH-04: AuctionResponse.errors (not bidResponse.ext) holds rejected bidder errors — exchange.ts returns allErrors on top-level response field
+- [Phase 05-05]: Go fixture pbsBids use ortbBid key — canRunFixture guards response.bids.id as string to skip error-response fixtures
 
 ## Todos
 

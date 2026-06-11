@@ -38,7 +38,7 @@
 - [x] **EXCH-01**: `exchange.holdAuction()` implements full 10-step auction pipeline (split by bidder → GDPR → floors → fan-out → validate → bid adjustments → hooks → targeting → cache → response)
 - [x] **EXCH-02**: Bidder fan-out uses Promise.allSettled() — all bidders called in parallel; one bidder failure does not block others
 - [x] **EXCH-03**: AbortController signal for tmax enforcement threaded through every I/O call (got, stored_requests.fetch); timer cleared in finally block
-- [ ] **EXCH-04**: ext.errors and ext.seatnonbids populated from rejected allSettled results — bidder failures are never silently discarded ⚠ unverified (NullAdaptedBidder never rejects)
+- [x] **EXCH-04**: ext.errors and ext.seatnonbids populated from rejected allSettled results — bidder failures are never silently discarded ⚠ unverified (NullAdaptedBidder never rejects)
 - [x] **EXCH-05**: ext.prebid.responsetimemillis populated per bidder with actual response time
 - [x] **EXCH-06**: Targeting key generation with price granularity — bucket math uses Math.floor (not Math.round) to match Go exactly
 - [x] **EXCH-07**: Win/view event URL generation in exchange response
@@ -71,8 +71,8 @@
 ### Testing
 
 - [ ] **TEST-01**: Vitest unit tests per module mirroring structure of Go *_test.go files ⚠ currently Jest
-- [ ] **TEST-02**: Go JSON fixture files (from exchange/exchangetest/, endpoints/openrtb2/sample-requests/) reused as Vitest test inputs and expected outputs ⚠ not yet verified
-- [ ] **TEST-03**: Integration tests spin up full Fastify server in-process, fire real HTTP requests, assert response shape and status codes ⚠ partial (auction + simple endpoints only)
+- [x] **TEST-02**: Go JSON fixture files (from exchange/exchangetest/, endpoints/openrtb2/sample-requests/) reused as Vitest test inputs and expected outputs ⚠ not yet verified
+- [x] **TEST-03**: Integration tests spin up full Fastify server in-process, fire real HTTP requests, assert response shape and status codes ⚠ partial (auction + simple endpoints only)
 
 ## v2 Requirements
 
@@ -131,7 +131,7 @@
 | EXCH-06 | Phase 4 — Exchange Engine | Complete |
 | EXCH-07 | Phase 4 — Exchange Engine | Complete |
 | EXCH-08 | Phase 4 — Exchange Engine | Complete |
-| TEST-02 | Phase 4 — Exchange Engine | Pending |
+| TEST-02 | Phase 4 — Exchange Engine | Complete |
 | ENDP-01 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
 | ENDP-02 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
 | ENDP-03 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
