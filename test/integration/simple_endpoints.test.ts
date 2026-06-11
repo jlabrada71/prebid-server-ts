@@ -87,3 +87,65 @@ describe('GET /getuids', () => {
     expect(body.buyeruids).toEqual({});
   });
 });
+
+describe('GET /bidders/params', () => {
+  it('returns 200 JSON with bidder param schemas', async () => {
+    const res = await app.inject({ method: 'GET', url: '/bidders/params' });
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['content-type']).toContain('application/json');
+    const body = JSON.parse(res.body) as Record<string, unknown>;
+    // static/bidder-params/ has 263 files; at least appnexus must be present
+    expect(typeof body['appnexus']).toBe('object');
+  });
+});
+
+describe('GET /static/*', () => {
+  it('returns 200 for a known static file', async () => {
+    const res = await app.inject({ method: 'GET', url: '/static/index.html' });
+    expect(res.statusCode).toBe(200);
+  });
+});
+
+describe('GET /event', () => {
+  it('returns 400 when t param is missing', async () => {
+    const res = await app.inject({ method: 'GET', url: '/event?b=bid1&a=acc1' });
+    expect(res.statusCode).toBe(400);
+  });
+
+  it('returns 204 when x is not 1', async () => {
+    const res = await app.inject({ method: 'GET', url: '/event?t=win&b=bid1&a=acc1' });
+    expect(res.statusCode).toBe(204);
+  });
+
+  it('returns 200 PNG when x=1', async () => {
+    const res = await app.inject({ method: 'GET', url: '/event?t=win&b=bid1&a=acc1&x=1' });
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['content-type']).toContain('image/png');
+  });
+});
+
+describe('POST /vtrack', () => {
+  it('returns 400 when account id is missing', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/vtrack',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{}',
+    });
+    expect(res.statusCode).toBe(400);
+    const body = JSON.parse(res.body) as { message: string };
+    expect(body.message).toContain('account id');
+  });
+
+  it('returns 200 with empty responses array for valid request', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/vtrack?a=test-account',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ puts: [] }),
+    });
+    expect(res.statusCode).toBe(200);
+    const body = JSON.parse(res.body) as { responses: unknown[] };
+    expect(Array.isArray(body.responses)).toBe(true);
+  });
+});

@@ -1,6 +1,9 @@
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import cookie from '@fastify/cookie';
+import staticPlugin from '@fastify/static';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
 import type { FastifyInstance } from 'fastify';
 import type { Configuration } from '../config/config.js';
 import type { BidderInfos } from '../config/bidder_info.js';
@@ -17,6 +20,9 @@ import { createGetUIDsEndpoint } from '../endpoints/getuids.js';
 import { createSetUIDEndpoint } from '../endpoints/setuid.js';
 import { createCookieSyncEndpoint } from '../endpoints/cookie_sync.js';
 import { createAuctionEndpoint } from '../endpoints/openrtb2/auction.js';
+import { createBiddersParamsEndpoint } from '../endpoints/bidder_params.js';
+import { createEventEndpoint } from '../endpoints/events/event.js';
+import { createVtrackEndpoint } from '../endpoints/events/vtrack.js';
 
 interface RouterDeps {
   cfg: Configuration;
@@ -40,6 +46,16 @@ export async function createRouter(deps: RouterDeps): Promise<FastifyInstance> {
 
   await app.register(cookie);
 
+  const __filename = fileURLToPath(import.meta.url);
+  const __rootDir = dirname(dirname(dirname(__filename))); // src/router/ -> src/ -> project root
+  await app.register(staticPlugin, {
+    root: join(__rootDir, 'static'),
+    prefix: '/static/',
+  });
+
+  const schemaDir = join(__rootDir, 'static', 'bidder-params');
+  const biddersParamsHandler = await createBiddersParamsEndpoint(schemaDir);
+
   const syncersByBidder = buildSyncers(bidderInfos);
   const cookieName = cfg.hostCookie.cookieName;
 
@@ -57,6 +73,10 @@ export async function createRouter(deps: RouterDeps): Promise<FastifyInstance> {
     '/openrtb2/auction',
     createAuctionEndpoint({ exchange, adapterMap, analyticsRunner, metricsEngine, maxRequestSize: cfg.maxRequestSize }),
   );
+
+  app.get('/bidders/params', biddersParamsHandler);
+  app.get('/event', createEventEndpoint());
+  app.post('/vtrack', createVtrackEndpoint());
 
   return app;
 }
