@@ -9,7 +9,7 @@
 
 - [x] **TOOL-01**: Project scaffolded with Node.js 26, TypeScript 5.x (strict, NodeNext, exactOptionalPropertyTypes, noUncheckedIndexedAccess), Fastify 5
 - [ ] **TOOL-02**: Vitest configured as test runner with native ESM support (replaces Jest + ts-jest; no NODE_OPTIONS workaround needed) — ⚠ currently Jest
-- [ ] **TOOL-03**: HTTP mock library compatible with `got` v12+ (msw v2 or undici.MockPool — not nock, which doesn't intercept undici) — ⚠ nock in devDeps
+- [x] **TOOL-03**: HTTP mock library compatible with `got` v12+ (msw v2 or undici.MockPool — not nock, which doesn't intercept undici) — ⚠ nock in devDeps
 - [x] **TOOL-04**: `tsc --noEmit` type-check runs independently of tests in CI
 
 ### Foundation
@@ -65,8 +65,8 @@
 
 ### Adapters
 
-- [ ] **ADPT-01**: appnexus adapter — standard OpenRTB2 POST pattern against http://ib.adnxs.com/openrtb2
-- [ ] **ADPT-02**: rubicon adapter — XAPI-style request format (different bid request shape from standard OpenRTB2)
+- [x] **ADPT-01**: appnexus adapter — standard OpenRTB2 POST pattern against http://ib.adnxs.com/openrtb2
+- [x] **ADPT-02**: rubicon adapter — XAPI-style request format (different bid request shape from standard OpenRTB2)
 
 ### Testing
 
@@ -148,8 +148,8 @@
 | ENDP-14 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
 | ENDP-15 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
 | ENDP-16 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
-| ADPT-01 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
-| ADPT-02 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ADPT-01 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
+| ADPT-02 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
 | TEST-01 | Phase 5 — Endpoints, Adapters, and Integration | In Progress (Jest→Vitest migration pending) |
 | TEST-03 | Phase 5 — Endpoints, Adapters, and Integration | In Progress (partial — auction + simple endpoints only) |
 

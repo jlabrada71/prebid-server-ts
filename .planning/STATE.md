@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-06-11T21:49:21.943Z"
+last_updated: "2026-06-11T21:55:13.091Z"
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 5
-  completed_plans: 3
-  percent: 60
+  completed_plans: 4
+  percent: 80
 ---
 
 # Project State
@@ -60,6 +60,11 @@ Plan: 1 of 5
 
 - [Phase 05-03]: RouterDeps.storedRequests is optional — backward-compatible with existing tests; defaults to empty InMemoryFetcher
 - [Phase 05-03]: Fetcher.fetchRequests actual signature is (ids, impIds) returning FetchRequestsResult with requestData Record<string,string> — adapted amp.ts accordingly
+
+| Phase 05-endpoints-adapters-and-integration P04 | 214s | 3 tasks | 7 files |
+
+- [Phase 05-04]: HttpAdaptedBidder converts TypedBid to PbsOrtbBid with zero-value defaults — exchange only reads bid.bid and bid.bidType in current targeting path
+- [Phase 05-04]: BidderInfo.endpoint empty string (Zod default) requires !== '' check rather than nullish coalescing for adapter endpoint fallback
 
 ## Todos
 
