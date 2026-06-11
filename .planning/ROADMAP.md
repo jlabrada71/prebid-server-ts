@@ -45,6 +45,15 @@
 **Goal**: All 16 HTTP endpoints wired, appnexus and rubicon adapters implemented, full integration test suite passes.
 **Depends on**: Phase 4
 
+**Plans:** 5 plans
+
+Plans:
+- [ ] 05-01-PLAN.md — Toolchain migration: Jest→Vitest, nock→msw, install @fastify/static
+- [ ] 05-02-PLAN.md — Simple endpoints: bidders/params, event, vtrack, static file serving + router wiring
+- [ ] 05-03-PLAN.md — Complex endpoints: AMP and video + router wiring + storedRequests dep
+- [ ] 05-04-PLAN.md — Adapters: AppnexusBidder, RubiconBidder, HttpAdaptedBidder, main.ts wiring
+- [ ] 05-05-PLAN.md — Testing: EXCH-04 verify, Go fixture runner, full integration coverage
+
 **Done (verified against live server 2026-06-10):**
 - ENDP-01 ✓ POST /openrtb2/auction — 200 valid / 400 malformed
 - ENDP-04 ✓ POST /cookie_sync
