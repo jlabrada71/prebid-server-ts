@@ -20,9 +20,13 @@ import { createGetUIDsEndpoint } from '../endpoints/getuids.js';
 import { createSetUIDEndpoint } from '../endpoints/setuid.js';
 import { createCookieSyncEndpoint } from '../endpoints/cookie_sync.js';
 import { createAuctionEndpoint } from '../endpoints/openrtb2/auction.js';
+import { createAmpEndpoint } from '../endpoints/openrtb2/amp.js';
+import { createVideoEndpoint } from '../endpoints/openrtb2/video.js';
 import { createBiddersParamsEndpoint } from '../endpoints/bidder_params.js';
 import { createEventEndpoint } from '../endpoints/events/event.js';
 import { createVtrackEndpoint } from '../endpoints/events/vtrack.js';
+import type { Fetcher } from '../stored_requests/index.js';
+import { InMemoryFetcher } from '../stored_requests/index.js';
 
 interface RouterDeps {
   cfg: Configuration;
@@ -31,10 +35,12 @@ interface RouterDeps {
   adapterMap: Map<string, AdaptedBidder>;
   analyticsRunner: Runner;
   metricsEngine: MetricsEngine;
+  storedRequests?: Fetcher;   // optional — required by AMP and video endpoints; defaults to empty InMemoryFetcher
 }
 
 export async function createRouter(deps: RouterDeps): Promise<FastifyInstance> {
   const { cfg, bidderInfos, exchange, adapterMap, analyticsRunner, metricsEngine } = deps;
+  const storedRequests: Fetcher = deps.storedRequests ?? new InMemoryFetcher({}, {}, {});
 
   const app = Fastify({ logger: false });
 
@@ -77,6 +83,15 @@ export async function createRouter(deps: RouterDeps): Promise<FastifyInstance> {
   app.get('/bidders/params', biddersParamsHandler);
   app.get('/event', createEventEndpoint());
   app.post('/vtrack', createVtrackEndpoint());
+
+  app.get('/openrtb2/amp', createAmpEndpoint({
+    exchange, adapterMap, storedRequests, analyticsRunner, metricsEngine,
+    maxRequestSize: cfg.maxRequestSize,
+  }));
+  app.post('/openrtb2/video', createVideoEndpoint({
+    exchange, adapterMap, analyticsRunner, metricsEngine,
+    maxRequestSize: cfg.maxRequestSize,
+  }));
 
   return app;
 }

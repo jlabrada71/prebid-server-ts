@@ -5,6 +5,7 @@ import { NullAdaptedBidder } from './exchange/bidder.js';
 import { NoopMetricsEngine } from './metrics/index.js';
 import { NoopRunner } from './analytics/index.js';
 import { RateConverter } from './currency/index.js';
+import { InMemoryFetcher } from './stored_requests/index.js';
 import { createRouter } from './router/index.js';
 import { listen } from './server/index.js';
 import type { AdaptedBidder } from './exchange/bidder.js';
@@ -39,7 +40,8 @@ async function main(): Promise<void> {
   rateConverter.start();
 
   const exchange = createExchange({ metricsEngine, externalURL: cfg.externalUrl });
-  const app = await createRouter({ cfg, bidderInfos, exchange, adapterMap, analyticsRunner, metricsEngine });
+  const storedRequests = new InMemoryFetcher({}, {}, {});
+  const app = await createRouter({ cfg, bidderInfos, exchange, adapterMap, analyticsRunner, metricsEngine, storedRequests });
 
   await listen(cfg, app);
   console.log(`prebid-server-node listening on port ${cfg.port}`);
