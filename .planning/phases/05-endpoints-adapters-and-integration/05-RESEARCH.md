@@ -649,22 +649,22 @@ it('appnexus adapter calls correct endpoint', async () => {
 
 ---
 
-## Open Questions
+## Open Questions (RESOLVED)
 
 1. **ENDP-03 (video) — full pod assembly or simple pass-through?**
    - What we know: Go's video_auction.go has significant pod-assembly logic (merging pod imps, adpod_id generation, category deduplication).
    - What's unclear: Phase 5 success criteria says "returns full OrtbBidResponse" but does not mention pod assembly.
-   - Recommendation: Implement as a thin wrapper (same pipeline as /openrtb2/auction, different request defaults, video-specific content-type) for Phase 5. Document pod assembly as v2 scope.
+   - RESOLVED: Implement as a thin wrapper (same pipeline as /openrtb2/auction, different request defaults, video-specific content-type) for Phase 5. Pod assembly is deferred to v2 scope.
 
 2. **ENDP-12 (vtrack) — prebid-cache dependency**
    - What we know: Go vtrack proxies to `prebid_cache_client.Client.PutJson()`.
    - What's unclear: Is there a local dev/test cache available, or should vtrack be a stub for Phase 5?
-   - Recommendation: Implement the endpoint shape (validate params, parse body, respond with `{ responses: [] }`) as a stub that returns 501 if no cacheURL is configured. This satisfies TEST-03 integration coverage without requiring a live cache.
+   - RESOLVED: Implement the endpoint shape (validate params, parse body, respond with `{ responses: [] }`) as a stub that returns 501 if no cacheURL is configured. This satisfies TEST-03 integration coverage without requiring a live cache.
 
 3. **TEST-02 fixture scope — which fixtures are runnable?**
    - What we know: 50+ fixture files exist; many reference Go-specific bidder stubs.
    - What's unclear: Which fixtures can be run against the TypeScript exchange without adapter mocks?
-   - Recommendation: Start with fixtures that use only `appnexus` and `audienceNetwork` bidders (e.g., targeting-with-winners.json) and that don't require Go-specific privacy enforcement.
+   - RESOLVED: Start with fixtures that use only `appnexus` and `audienceNetwork` bidders (e.g., targeting-with-winners.json) and that don't require Go-specific privacy enforcement. Filter by checking `outgoingRequests` keys against `{appnexus, audienceNetwork, rubicon}`.
 
 ---
 
