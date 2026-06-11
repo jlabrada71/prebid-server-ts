@@ -4,6 +4,7 @@ import { createExchange } from '../../src/exchange/exchange';
 import { NullAdaptedBidder } from '../../src/exchange/bidder';
 import { NoopMetricsEngine } from '../../src/metrics/index';
 import { NoopRunner } from '../../src/analytics/index';
+import { InMemoryFetcher } from '../../src/stored_requests/index';
 import type { FastifyInstance } from 'fastify';
 import type { OrtbBidResponse } from '../../src/openrtb_ext/openrtb';
 
@@ -20,6 +21,7 @@ beforeAll(async () => {
     adapterMap: new Map([['appnexus', new NullAdaptedBidder()]]),
     analyticsRunner: new NoopRunner(),
     metricsEngine: new NoopMetricsEngine(),
+    storedRequests: new InMemoryFetcher({}, {}, {}),
   });
   await app.ready();
 });
@@ -87,5 +89,21 @@ describe('POST /openrtb2/auction', () => {
     });
     const body = JSON.parse(res.body) as OrtbBidResponse;
     expect(Array.isArray(body.seatbid ?? [])).toBe(true);
+  });
+});
+
+describe('ENDP-15: CORS headers', () => {
+  it('reflects Access-Control-Allow-Origin from request Origin', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/openrtb2/auction',
+      headers: {
+        'Content-Type': 'application/json',
+        'Origin': 'https://example.com',
+      },
+      body: JSON.stringify(validRequest),
+    });
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['access-control-allow-origin']).toBe('https://example.com');
   });
 });

@@ -3,6 +3,7 @@ import { loadConfig } from '../../src/config/index';
 import { createExchange } from '../../src/exchange/exchange';
 import { NoopMetricsEngine } from '../../src/metrics/index';
 import { NoopRunner } from '../../src/analytics/index';
+import { InMemoryFetcher } from '../../src/stored_requests/index';
 import type { FastifyInstance } from 'fastify';
 
 let app: FastifyInstance;
@@ -30,6 +31,7 @@ beforeAll(async () => {
     adapterMap: new Map(),
     analyticsRunner: new NoopRunner(),
     metricsEngine: new NoopMetricsEngine(),
+    storedRequests: new InMemoryFetcher({}, {}, {}),
   });
   await app.ready();
 });
