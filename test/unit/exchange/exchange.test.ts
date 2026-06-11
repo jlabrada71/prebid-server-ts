@@ -141,3 +141,28 @@ describe('createExchange / holdAuction', () => {
     expect(ext?.prebid?.targeting?.['hb_pb']).toBe('2.30');
   });
 });
+
+describe('EXCH-04: ext.errors populated from rejected bidder', () => {
+  it('includes error message in AuctionResponse.errors when a bidder promise rejects', async () => {
+    const rejectingBidder: AdaptedBidder = {
+      async requestBid(_req: BidderRequest, _c: Conversions, _o: BidRequestOptions, _s: AbortSignal) {
+        return Promise.reject(new Error('bidder failure'));
+      },
+    };
+
+    const exchange = createExchange({ metricsEngine: new NoopMetricsEngine(), externalURL: '' });
+    const result = await exchange.holdAuction(
+      makeMinimalRequest({
+        bidRequest: { id: 'exch-04-test', imp: [{ id: 'imp-1', banner: { w: 300, h: 250 } }] },
+        bidders: [{ bidderName: 'failing-bidder', bidderCoreName: 'failing-bidder', adaptedBidder: rejectingBidder }],
+      }),
+      makeDebugLog(),
+    );
+
+    // EXCH-04: errors from rejected bidders must appear in AuctionResponse.errors
+    expect(result.errors).toBeDefined();
+    expect(Array.isArray(result.errors)).toBe(true);
+    expect(result.errors.length).toBeGreaterThan(0);
+    expect(result.errors.some((e) => e.message.includes('bidder failure'))).toBe(true);
+  });
+});
