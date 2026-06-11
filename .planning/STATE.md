@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-last_updated: "2026-06-11T21:21:13.660Z"
+last_updated: "2026-06-11T21:44:31.363Z"
 progress:
   total_phases: 5
   completed_phases: 0
   total_plans: 5
-  completed_plans: 0
-  percent: 0
+  completed_plans: 2
+  percent: 40
 ---
 
 # Project State
@@ -51,6 +51,10 @@ Plan: 1 of 5
 | @iabtcf/core for TCF parsing | Confirmed installed in package.json; replaces @iabtechlab/consent-string | ✓ Good |
 | Jest retained (not Vitest) | Pre-existing implementation used Jest; Vitest migration is open work (TOOL-02/03) | ⚠ Revisit |
 | NullAdaptedBidder as placeholder | Allows server to start with all bidders registered before concrete adapters exist | — Pending |
+| Phase 05-endpoints-adapters-and-integration P02 | 14m 29s | 2 tasks | 5 files |
+
+- [Phase 05-02]: vtrack returns stub responses:[] — no live prebid-cache integration in Phase 5; to be wired in future plan
+- [Phase 05-02]: bidder-params schemaDir resolved internally in createRouter via __rootDir — no new RouterDeps field needed
 
 ## Todos
 

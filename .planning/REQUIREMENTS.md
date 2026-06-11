@@ -56,10 +56,10 @@
 - [x] **ENDP-08**: GET /version — package version + git revision
 - [x] **ENDP-09**: GET /info/bidders — full BidderInfo list
 - [x] **ENDP-10**: GET /info/bidders/:bidderName — single bidder detail
-- [ ] **ENDP-11**: GET /bidders/params — bidder parameter JSON schemas from static/
-- [ ] **ENDP-12**: POST /vtrack — cache-based win tracking
-- [ ] **ENDP-13**: GET /event — win/view event firing
-- [ ] **ENDP-14**: GET /static/* — static file serving from static/ directory
+- [x] **ENDP-11**: GET /bidders/params — bidder parameter JSON schemas from static/
+- [x] **ENDP-12**: POST /vtrack — cache-based win tracking
+- [x] **ENDP-13**: GET /event — win/view event firing
+- [x] **ENDP-14**: GET /static/* — static file serving from static/ directory
 - [x] **ENDP-15**: CORS configured with origin-reflection (not wildcard *) and allowCredentials:true for cookie sync
 - [x] **ENDP-16**: HTTP 400 returned for BadInput errors; HTTP 500 for BadServer errors — never HTTP 200 with error body
 
@@ -142,10 +142,10 @@
 | ENDP-08 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
 | ENDP-09 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
 | ENDP-10 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
-| ENDP-11 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
-| ENDP-12 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
-| ENDP-13 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
-| ENDP-14 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
+| ENDP-11 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
+| ENDP-12 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
+| ENDP-13 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
+| ENDP-14 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
 | ENDP-15 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
 | ENDP-16 | Phase 5 — Endpoints, Adapters, and Integration | Complete |
 | ADPT-01 | Phase 5 — Endpoints, Adapters, and Integration | Pending |
