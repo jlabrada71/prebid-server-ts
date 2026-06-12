@@ -12,19 +12,19 @@ The server handles an OpenRTB2 auction request end-to-end with identical behavio
 
 ### Validated
 
-(None yet — ship to validate)
+- [x] Project toolchain bootstrapped (Node 26 LTS, TypeScript 5.x strict, Fastify 5, Zod 3, Vitest) — Phase 1
+- [x] Foundation modules implemented (errortypes, utils, openrtb_ext types, config) — Phase 2
+- [x] Supporting modules implemented (currency, GDPR, privacy, usersync, analytics, stored requests, metrics, hooks, floors) — Phase 3
+- [x] Exchange engine implemented with full auction pipeline — Phase 4
+- [x] All core endpoints implemented (openrtb2/auction, amp, video, cookie_sync, setuid, getuids, status, version, info/bidders, vtrack, event) — Phase 5
+- [x] BidderAdapter interface defined — Phase 5
+- [x] appnexus and rubicon adapter implementations — Phase 5
+- [x] Go JSON fixture tests pass against TypeScript server — Phase 5
+- [x] Integration test suite with live HTTP requests — Phase 5
 
 ### Active
 
-- [ ] Project toolchain bootstrapped (Node 26 LTS, TypeScript 5.x strict, Fastify 5, Zod 3, Jest)
-- [ ] Foundation modules implemented (errortypes, utils, openrtb_ext types, config)
-- [ ] Supporting modules implemented (currency, GDPR, privacy, usersync, analytics, stored requests, metrics, hooks, floors)
-- [ ] Exchange engine implemented with full auction pipeline
-- [ ] All core endpoints implemented (openrtb2/auction, amp, video, cookie_sync, setuid, getuids, status, version, info/bidders, vtrack, event)
-- [ ] BidderAdapter interface defined
-- [ ] appnexus and rubicon adapter implementations
-- [ ] Go JSON fixture tests pass against TypeScript server
-- [ ] Integration test suite with live HTTP requests
+(None — all v1.0 requirements delivered)
 
 ### Out of Scope
 
@@ -52,10 +52,11 @@ The server handles an OpenRTB2 auction request end-to-end with identical behavio
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Package-mirrored modules (Option A) | 1:1 mapping from Go packages makes parity verification tractable | — Pending |
-| Zod for validation instead of Fastify AJV | Preserves Go server's granular per-field error reporting | — Pending |
-| Promise.allSettled() for bidder fan-out | Closest behavioral equivalent to Go's goroutine-per-bidder | — Pending |
-| appnexus + rubicon as initial adapters | Covers core adapter patterns without porting all 260+ adapters | — Pending |
+| Package-mirrored modules (Option A) | 1:1 mapping from Go packages makes parity verification tractable | Confirmed — all 5 phases use `src/<package>/` mirroring |
+| Zod for validation instead of Fastify AJV | Preserves Go server's granular per-field error reporting | Confirmed — Zod at HTTP boundary throughout |
+| Promise.allSettled() for bidder fan-out | Closest behavioral equivalent to Go's goroutine-per-bidder | Confirmed — exchange engine uses allSettled + error collection |
+| appnexus + rubicon as initial adapters | Covers core adapter patterns without porting all 260+ adapters | Confirmed — both implemented; adapter contract validated |
+| Vitest over Jest | Native ESM + Node 26 TypeScript strip; eliminates NODE_OPTIONS workaround | Adopted in Phase 5 Wave 1 — 222 tests passing |
 
 ## Evolution
 
@@ -75,4 +76,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-10 after initialization*
+*Last updated: 2026-06-12 after Phase 5 completion — all v1.0 requirements delivered; 222 tests passing (27 files), tsc clean*
